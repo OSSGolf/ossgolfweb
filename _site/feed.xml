@@ -7,7 +7,7 @@
     <language>en</language>
     <atom:link href="https://ossgolf.com/feed.xml" rel="self" type="application/rss+xml"/>
     <atom:link href="https://pubsubhubbub.appspot.com" rel="hub"/>
-    <lastBuildDate>Wed, 25 Nov 2026 08:38:24 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 10 Dec 2026 03:07:42 GMT</lastBuildDate>
     <image>
       <url>https://ossgolf.com/icon.png</url>
       <title>OSSGolf</title>
@@ -15,6 +15,23 @@
       <width>144</width>
       <height>144</height>
     </image>
+    <item>
+      <title>Syncing Two OSSTempo Sticks</title>
+      <link>https://ossgolf.com/posts/osstempo-sync/index.html</link>
+      <description>&lt;p&gt;Two &lt;a href=&quot;https://github.com/OSSGolf/osstempo&quot;&gt;OSSTempo&lt;/a&gt; sticks can now sync.&lt;/p&gt;
+&lt;p&gt;&lt;video controls preload=&quot;metadata&quot; playsinline poster=&quot;/images/osstempo-sync-two-sticks-poster-v1.jpg&quot; aria-label=&quot;Two OSSTempo sticks lie on either side of a putting mat. A putter strokes a ball between them while the white comet on each stick moves in step with the other, past the green ball dot and the amber top of backswing dot.&quot;&gt;&lt;source src=&quot;/media/osstempo-sync-two-sticks-v1.mp4&quot; type=&quot;video/mp4&quot;&gt;Two OSSTempo sticks lie on either side of a putting mat. A putter strokes a ball between them while the white comet on each stick moves in step with the other, past the green ball dot and the amber top of backswing dot.&lt;/video&gt;&lt;/p&gt;
+</description>
+      <content:encoded><![CDATA[<p>Two <a href="https://github.com/OSSGolf/osstempo">OSSTempo</a> sticks can now sync.</p>
+<p><video controls preload="metadata" playsinline poster="/images/osstempo-sync-two-sticks-poster-v1.jpg" aria-label="Two OSSTempo sticks lie on either side of a putting mat. A putter strokes a ball between them while the white comet on each stick moves in step with the other, past the green ball dot and the amber top of backswing dot."><source src="/media/osstempo-sync-two-sticks-v1.mp4" type="video/mp4">Two OSSTempo sticks lie on either side of a putting mat. A putter strokes a ball between them while the white comet on each stick moves in step with the other, past the green ball dot and the amber top of backswing dot.</video></p>
+]]></content:encoded>
+      <pubDate>Thu, 10 Dec 2026 03:01:04 GMT</pubDate>
+      <guid isPermaLink="true">https://ossgolf.com/posts/osstempo-sync/index.html</guid>
+      <author>OSSGolf</author>
+      <category>osstempo</category>
+      <category>esp32</category>
+      <category>esp-now</category>
+      <enclosure url="https://ossgolf.com/images/osstempo-sync-two-sticks-poster-v1.jpg" type="image/jpeg"/>
+    </item>
     <item>
       <title>3D Printable Golf Things</title>
       <link>https://ossgolf.com/posts/3d-printable-golf-things/index.html</link>

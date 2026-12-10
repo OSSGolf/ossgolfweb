@@ -20,6 +20,29 @@
   ],
   "items": [
     {
+      "id": "https://ossgolf.com/posts/osstempo-sync/index.html",
+      "url": "https://ossgolf.com/posts/osstempo-sync/index.html",
+      "title": "Syncing Two OSSTempo Sticks",
+      "content_html": "<p>Two <a href=\"https://github.com/OSSGolf/osstempo\">OSSTempo</a> sticks can now sync.</p>\n<p><video controls preload=\"metadata\" playsinline poster=\"/images/osstempo-sync-two-sticks-poster-v1.jpg\" aria-label=\"Two OSSTempo sticks lie on either side of a putting mat. A putter strokes a ball between them while the white comet on each stick moves in step with the other, past the green ball dot and the amber top of backswing dot.\"><source src=\"/media/osstempo-sync-two-sticks-v1.mp4\" type=\"video/mp4\">Two OSSTempo sticks lie on either side of a putting mat. A putter strokes a ball between them while the white comet on each stick moves in step with the other, past the green ball dot and the amber top of backswing dot.</video></p>\n",
+      "date_published": "2026-12-10T03:01:04.000Z",
+      "tags": [
+        "osstempo",
+        "esp32",
+        "esp-now"
+      ],
+      "authors": [
+        {
+          "name": "OSSGolf"
+        }
+      ],
+      "attachments": [
+        {
+          "url": "https://ossgolf.com/images/osstempo-sync-two-sticks-poster-v1.jpg",
+          "mime_type": "image/jpeg"
+        }
+      ]
+    },
+    {
       "id": "https://ossgolf.com/posts/3d-printable-golf-things/index.html",
       "url": "https://ossgolf.com/posts/3d-printable-golf-things/index.html",
       "title": "3D Printable Golf Things",

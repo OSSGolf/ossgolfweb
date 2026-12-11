@@ -11,7 +11,7 @@ except a tiny inline search, no trackers, no external requests.
 
 Live projects it points to:
 
-- [osstempo](https://github.com/OSSGolf/osstempo). ESP32 LED golf tempo trainer (firmware, web client, build docs).
+- [osstempo](https://github.com/OSSGolf/osstempo). The OSSTempo Smart Alignment Stick, an ESP32 LED tempo trainer (firmware, web client, build docs).
 - [osstempo-ios](https://github.com/OSSGolf/osstempo-ios). Native SwiftUI and CoreBluetooth iOS controller.
 - [unofficial-r10-ios-sdk](https://github.com/OSSGolf/unofficial-r10-ios-sdk). Swift SDK for the Garmin R10 launch monitor.
 

@@ -7,7 +7,7 @@
     <language>en</language>
     <atom:link href="https://ossgolf.com/feed.xml" rel="self" type="application/rss+xml"/>
     <atom:link href="https://pubsubhubbub.appspot.com" rel="hub"/>
-    <lastBuildDate>Thu, 10 Dec 2026 03:07:42 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 11 Dec 2026 02:45:02 GMT</lastBuildDate>
     <image>
       <url>https://ossgolf.com/icon.png</url>
       <title>OSSGolf</title>
@@ -16,12 +16,12 @@
       <height>144</height>
     </image>
     <item>
-      <title>Syncing Two OSSTempo Sticks</title>
+      <title>Syncing Two OSSTempo Smart Alignment Sticks</title>
       <link>https://ossgolf.com/posts/osstempo-sync/index.html</link>
-      <description>&lt;p&gt;Two &lt;a href=&quot;https://github.com/OSSGolf/osstempo&quot;&gt;OSSTempo&lt;/a&gt; sticks can now sync.&lt;/p&gt;
+      <description>&lt;p&gt;Two &lt;a href=&quot;https://github.com/OSSGolf/osstempo&quot;&gt;OSSTempo Smart Alignment Sticks&lt;/a&gt; can now sync.&lt;/p&gt;
 &lt;p&gt;&lt;video controls preload=&quot;metadata&quot; playsinline poster=&quot;/images/osstempo-sync-two-sticks-poster-v1.jpg&quot; aria-label=&quot;Two OSSTempo sticks lie on either side of a putting mat. A putter strokes a ball between them while the white comet on each stick moves in step with the other, past the green ball dot and the amber top of backswing dot.&quot;&gt;&lt;source src=&quot;/media/osstempo-sync-two-sticks-v1.mp4&quot; type=&quot;video/mp4&quot;&gt;Two OSSTempo sticks lie on either side of a putting mat. A putter strokes a ball between them while the white comet on each stick moves in step with the other, past the green ball dot and the amber top of backswing dot.&lt;/video&gt;&lt;/p&gt;
 </description>
-      <content:encoded><![CDATA[<p>Two <a href="https://github.com/OSSGolf/osstempo">OSSTempo</a> sticks can now sync.</p>
+      <content:encoded><![CDATA[<p>Two <a href="https://github.com/OSSGolf/osstempo">OSSTempo Smart Alignment Sticks</a> can now sync.</p>
 <p><video controls preload="metadata" playsinline poster="/images/osstempo-sync-two-sticks-poster-v1.jpg" aria-label="Two OSSTempo sticks lie on either side of a putting mat. A putter strokes a ball between them while the white comet on each stick moves in step with the other, past the green ball dot and the amber top of backswing dot."><source src="/media/osstempo-sync-two-sticks-v1.mp4" type="video/mp4">Two OSSTempo sticks lie on either side of a putting mat. A putter strokes a ball between them while the white comet on each stick moves in step with the other, past the green ball dot and the amber top of backswing dot.</video></p>
 ]]></content:encoded>
       <pubDate>Thu, 10 Dec 2026 03:01:04 GMT</pubDate>
@@ -240,9 +240,9 @@
 &lt;h3&gt;Training Aids&lt;/h3&gt;
 &lt;h4&gt;Tempo&lt;/h4&gt;
 &lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;&lt;a href=&quot;https://github.com/OSSGolf/osstempo&quot;&gt;OSSTempo&lt;/a&gt;&lt;/strong&gt;: A golf tempo trainer built from an ESP32 and a WS2812B LED strip, where a light comet sweeps the strip to pace the stroke. A Web Bluetooth page controls it.
+&lt;li&gt;&lt;strong&gt;&lt;a href=&quot;https://github.com/OSSGolf/osstempo&quot;&gt;OSSTempo&lt;/a&gt;&lt;/strong&gt;: A smart alignment stick built from an ESP32 and a WS2812B LED strip, where a light comet sweeps the strip to pace the stroke. A Web Bluetooth page controls it.
 &lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;&lt;a href=&quot;https://github.com/OSSGolf/osstempo-ios&quot;&gt;osstempo-ios&lt;/a&gt;&lt;/strong&gt;: A native SwiftUI and CoreBluetooth iPhone app that connects to the OSSTempo ESP32 trainer over Bluetooth LE, selects modes, triggers strokes and tunes settings with a live preview.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;a href=&quot;https://github.com/OSSGolf/osstempo-ios&quot;&gt;osstempo-ios&lt;/a&gt;&lt;/strong&gt;: A native SwiftUI and CoreBluetooth iPhone app that connects to the OSSTempo Smart Alignment Stick over Bluetooth LE, selects modes, triggers strokes and tunes settings with a live preview.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;/li&gt;
 &lt;/ul&gt;
@@ -389,9 +389,9 @@
 <h3>Training Aids</h3>
 <h4>Tempo</h4>
 <ul>
-<li><strong><a href="https://github.com/OSSGolf/osstempo">OSSTempo</a></strong>: A golf tempo trainer built from an ESP32 and a WS2812B LED strip, where a light comet sweeps the strip to pace the stroke. A Web Bluetooth page controls it.
+<li><strong><a href="https://github.com/OSSGolf/osstempo">OSSTempo</a></strong>: A smart alignment stick built from an ESP32 and a WS2812B LED strip, where a light comet sweeps the strip to pace the stroke. A Web Bluetooth page controls it.
 <ul>
-<li><strong><a href="https://github.com/OSSGolf/osstempo-ios">osstempo-ios</a></strong>: A native SwiftUI and CoreBluetooth iPhone app that connects to the OSSTempo ESP32 trainer over Bluetooth LE, selects modes, triggers strokes and tunes settings with a live preview.</li>
+<li><strong><a href="https://github.com/OSSGolf/osstempo-ios">osstempo-ios</a></strong>: A native SwiftUI and CoreBluetooth iPhone app that connects to the OSSTempo Smart Alignment Stick over Bluetooth LE, selects modes, triggers strokes and tunes settings with a live preview.</li>
 </ul>
 </li>
 </ul>
@@ -542,9 +542,9 @@
       <category>open-source</category>
     </item>
     <item>
-      <title>OSSTempo: A DIY LED Tempo Trainer for Golf</title>
+      <title>OSSTempo: A DIY Smart Alignment Stick for Golf</title>
       <link>https://ossgolf.com/posts/osstempo/index.html</link>
-      <description>&lt;p&gt;OSSTempo is an open source golf tempo trainer. A WS2812B LED strip animates a moving “comet” of light that sweeps along a channel, and you match your putter or club head to the dot to groove a consistent stroke.&lt;/p&gt;
+      <description>&lt;p&gt;The OSSTempo Smart Alignment Stick is an open source golf tempo trainer you lay down like an alignment stick. A WS2812B LED strip animates a moving “comet” of light that sweeps along a channel, and you match your putter or club head to the dot to groove a consistent stroke.&lt;/p&gt;
 &lt;p&gt;It is a TempoStik style trainer built entirely from open hardware and firmware. An ESP32 drives a 144 LED per meter strip over a single data pin. You control it over Bluetooth Low Energy, so a web page or the companion iOS app can set the tempo and stroke length.&lt;/p&gt;
 &lt;p&gt;Here it is running a putting stroke:&lt;/p&gt;
 &lt;p&gt;&lt;video controls preload=&quot;metadata&quot; playsinline poster=&quot;/images/osstempo-still.jpg&quot; aria-label=&quot;OSSTempo running a putting stroke on a practice mat: the white comet sweeps the LED strip beside the ball while the green dot marks impact, powered by an ESP32 on a breadboard&quot;&gt;&lt;source src=&quot;/media/osstempo-putting.mp4&quot; type=&quot;video/mp4&quot;&gt;OSSTempo running a putting stroke on a practice mat: the white comet sweeps the LED strip beside the ball while the green dot marks impact, powered by an ESP32 on a breadboard&lt;/video&gt;&lt;/p&gt;
@@ -575,7 +575,7 @@
 &lt;li&gt;&lt;a href=&quot;https://github.com/OSSGolf/osstempo-ios&quot;&gt;osstempo-ios (native iOS controller)&lt;/a&gt;&lt;/li&gt;
 &lt;/ul&gt;
 </description>
-      <content:encoded><![CDATA[<p>OSSTempo is an open source golf tempo trainer. A WS2812B LED strip animates a moving “comet” of light that sweeps along a channel, and you match your putter or club head to the dot to groove a consistent stroke.</p>
+      <content:encoded><![CDATA[<p>The OSSTempo Smart Alignment Stick is an open source golf tempo trainer you lay down like an alignment stick. A WS2812B LED strip animates a moving “comet” of light that sweeps along a channel, and you match your putter or club head to the dot to groove a consistent stroke.</p>
 <p>It is a TempoStik style trainer built entirely from open hardware and firmware. An ESP32 drives a 144 LED per meter strip over a single data pin. You control it over Bluetooth Low Energy, so a web page or the companion iOS app can set the tempo and stroke length.</p>
 <p>Here it is running a putting stroke:</p>
 <p><video controls preload="metadata" playsinline poster="/images/osstempo-still.jpg" aria-label="OSSTempo running a putting stroke on a practice mat: the white comet sweeps the LED strip beside the ball while the green dot marks impact, powered by an ESP32 on a breadboard"><source src="/media/osstempo-putting.mp4" type="video/mp4">OSSTempo running a putting stroke on a practice mat: the white comet sweeps the LED strip beside the ball while the green dot marks impact, powered by an ESP32 on a breadboard</video></p>

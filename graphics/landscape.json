@@ -127,12 +127,12 @@
                       "note": "iPhone controller",
                       "license": "MIT",
                       "url": "https://github.com/OSSGolf/osstempo-ios",
-                      "description": "A native SwiftUI and CoreBluetooth iPhone app that connects to the OSSTempo ESP32 trainer over Bluetooth LE, selects modes, triggers strokes and tunes settings with a live preview."
+                      "description": "A native SwiftUI and CoreBluetooth iPhone app that connects to the OSSTempo Smart Alignment Stick over Bluetooth LE, selects modes, triggers strokes and tunes settings with a live preview."
                     }
                   ],
                   "logo": "osstempo.png",
                   "logoSource": "avatar",
-                  "description": "A golf tempo trainer built from an ESP32 and a WS2812B LED strip, where a light comet sweeps the strip to pace the stroke. A Web Bluetooth page controls it."
+                  "description": "A smart alignment stick built from an ESP32 and a WS2812B LED strip, where a light comet sweeps the strip to pace the stroke. A Web Bluetooth page controls it."
                 }
               ]
             }

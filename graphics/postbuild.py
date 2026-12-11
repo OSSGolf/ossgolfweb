@@ -11,7 +11,8 @@ link to the homepage, and gives post pages the description line the homepage has
 It also removes the causes of layout shift: every image and video gets explicit width and height
 (so the browser reserves its space before it loads), and the header font is embedded in the page
 itself, cut down to the dozen letters the wordmark uses, so the header never renders in a
-stand-in font first. Safe to run twice. Needs fontTools with brotli.
+stand-in font first. In the head it adds PNG and ICO icon links, drops the duplicate small
+twitter:card, and cuts descriptions off where they run into an image's text. Safe to run twice. Needs fontTools with brotli.
 """
 import base64
 import html
@@ -135,12 +136,32 @@ def inline_font(page: str) -> str:
     return page.replace(FONT_URL, f'url("{font_data_uri()}")')
 
 
+# Phones ignore SVG favicons, so every page also points at the PNG and ICO copies logo.py writes.
+ICON_LINKS = ('<link rel="icon" href="/favicon.ico" sizes="32x32">\n  '
+              '<link rel="icon" type="image/png" sizes="512x512" href="/icon.png">\n  ')
+SVG_ICON_LINK = '<link rel="icon" href="/favicon.svg" type="image/svg+xml">'
+SMALL_CARD = re.compile(r'\s*<meta name="twitter:card" content="summary">')
+DESCRIPTION = re.compile(
+    r'(<meta (?:name|property)="(?:description|og:description|twitter:description)" content=")([^"]*)(")')
+IMAGE_TEXT = re.compile(r'\s*\[?!\[?\S.*$')  # where a post's first image starts in the excerpt
+
+
+def fix_head(page: str) -> str:
+    """Add PNG and ICO icon links, keep one twitter:card (the large one RSS Lobster adds when a
+    post has an image), and end each description before the excerpt runs into an image's text."""
+    if 'href="/favicon.ico"' not in page and SVG_ICON_LINK in page:
+        page = page.replace(SVG_ICON_LINK, ICON_LINKS + SVG_ICON_LINK, 1)
+    if 'content="summary_large_image"' in page:
+        page = SMALL_CARD.sub("", page)
+    return DESCRIPTION.sub(lambda m: m.group(1) + IMAGE_TEXT.sub("", m.group(2)) + m.group(3), page)
+
+
 if __name__ == "__main__":
     changed = 0
     for path in sorted(SITE.rglob("*.html")):
         before = path.read_text()
-        after = inline_font(size_media(patch(before)))
+        after = fix_head(inline_font(size_media(patch(before))))
         if after != before:
             path.write_text(after)
             changed += 1
-    print(f"applied the site header and layout-shift fixes to {changed} pages")
+    print(f"applied the site header, head tag and layout-shift fixes to {changed} pages")

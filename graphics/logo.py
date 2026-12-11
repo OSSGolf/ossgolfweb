@@ -13,7 +13,7 @@ same width underneath. Outputs:
     logo/ossgolf-avatar.png     the same, 1024x1024 with transparent corners
     _site/og-image.png          1200x630 social preview for the site
     logo/ossgolf-favicon.svg    16x16 pixel favicon: green prompt and flag on black
-    _site/favicon.svg, favicon.ico, icon.png, and the inline icon in every page
+    _site/favicon.svg, favicon.ico, icon.png, apple-touch-icon.png, and the inline icon in every page
 
 `rsslobster regenerate` rewrites the preview image and the favicons with its own defaults, so run
 this after it (./build.sh does both). Needs fontTools (with brotli) and, for the PNGs, Chrome on macOS.
@@ -245,6 +245,7 @@ def install_favicon() -> None:
     (site / "favicon.svg").write_text(icon + "\n")
     print("wrote logo/ossgolf-favicon.svg and _site/favicon.svg")
     rasterize(favicon_svg(square=True), site / "icon.png", 512, 512)
+    rasterize(favicon_svg(square=True), site / "apple-touch-icon.png", 180, 180)  # iPhones ask for this path
     rasterize(icon, site / "favicon.ico", 32, 32)  # RSS Lobster also serves a PNG under this name
     # Every page also carries the icon inline as a data URI; swap RSS Lobster's default for ours.
     inline = re.compile(r'<link rel="icon" type="image/svg\+xml" href="data:image/svg\+xml,[^"]*">')

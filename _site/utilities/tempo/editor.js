@@ -11,6 +11,7 @@ const TAP_SLOP = 6;        // px of movement before a press becomes a drag
 /** Layout at the base size; resize() scales them (and the type) with the plot, in whole pixels. */
 const BASE = { RULER: 20, LANE: 30, GUTTER: 34, RIGHT: 6 };
 const PULSE_MS = 1600, PULSE_FOR_MS = 16000;
+const FLASH_MS = 900;      // how long the curve glows after a new tempo is picked
 const OCTAVES = [131, 262, 523, 1047, 2093];
 const POINT_NAMES = { start: "START", top: "TOP", impact: "IMPACT", follow: "FOLLOW" };
 const BEAT_HZ = 1047;
@@ -52,6 +53,25 @@ export class CurveEditor {
   setCursor_(ms) { this.cursorMs = ms; this.request(); }
   /** First use: rings pulse on the points you can drag, until the first touch. */
   setPulse(on) { this.pulseT0 = on ? performance.now() : null; this.request(); }
+
+  /** A new tempo was picked: the curve and its times glow and fade, so the change is seen. */
+  flash() {
+    this.flashT0 = performance.now();
+    this.wrap.classList.remove("updated"); void this.wrap.offsetWidth; // restart the frame's fade
+    this.wrap.classList.add("updated");
+    clearTimeout(this.flashTimer);
+    this.flashTimer = setTimeout(() => { this.wrap.classList.remove("updated"); this.request(); }, FLASH_MS);
+    this.request();
+  }
+  /** 1 at the moment of the change, falling to 0. Under reduced motion it holds, then goes. */
+  flashLevel() {
+    if (this.flashT0 == null) return 0;
+    const k = 1 - (performance.now() - this.flashT0) / FLASH_MS;
+    if (k <= 0) { this.flashT0 = null; return 0; }
+    if (this.reducedMotion) return 0.6;
+    this.request();
+    return k * k;
+  }
 
   resize() {
     // Whole CSS pixels, so the backing store maps 1:1 onto device pixels and nothing is resampled.
@@ -452,6 +472,14 @@ export class CurveEditor {
       if (on) { c.save(); c.shadowColor = "rgba(143,212,107,0.55)"; c.shadowBlur = 10; c.stroke(); c.restore(); } else c.stroke();
     }
 
+    // just changed: the whole curve glows, then settles
+    const glow = this.flashLevel();
+    if (glow > 0) {
+      path(0, t.followEnd);
+      c.save(); c.strokeStyle = `rgba(230,234,217,${0.9 * glow})`; c.lineWidth = 3 + 4 * glow;
+      c.shadowColor = `rgba(143,212,107,${glow})`; c.shadowBlur = 18; c.stroke(); c.restore();
+    }
+
     // impact line
     const xi = this.X(t.impact);
     c.strokeStyle = "rgba(224,40,30,0.55)"; c.lineWidth = 1; c.setLineDash([3, 3]);
@@ -544,6 +572,8 @@ export class CurveEditor {
     const c = this.ctx, C = this.colors, s = this.spec, t = this.t, y = this.H - this.LANE / 2 - 1;
     c.fillStyle = C.panel; c.fillRect(0, this.H - this.LANE - 2, this.W, this.LANE + 2);
     c.fillStyle = C.border2; c.fillRect(0, this.H - this.LANE - 2, this.W, 1);
+    const glow = this.flashLevel();
+    if (glow > 0) { c.fillStyle = `rgba(143,212,107,${0.28 * glow})`; c.fillRect(0, this.H - this.LANE - 1, this.W, this.LANE + 1); }
     c.font = this.font(12.5, 600); c.textBaseline = "middle"; c.textAlign = "center";
     const segs = [["backswing", 0, t.top, s.backMs], ["top", t.top, t.downStart, s.pauseMs, "+"], ["downswing", t.downStart, t.impact, s.downMs], ["follow", t.impact, t.followEnd, s.followMs]];
     for (const [stage, a, b, v, pre] of segs) {

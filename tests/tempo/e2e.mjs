@@ -88,7 +88,17 @@ for (const [name, eng] of [['chromium', chromium], ['webkit', webkit]]) {
     // Metronome
     check(await p.getAttribute('.tabs-mode .tab:first-child', 'data-mode') === 'click', name + ' metronome is the first tab');
     // A golfer with a pause
-    const val = await p.evaluate(() => [...document.querySelectorAll('#preset option')].find(o => /Matsuyama/.test(o.textContent))?.value);
+    // Golfers are "Pro golfer" with initials, every label carries its times, and no brand is named.
+    { const opts = await p.evaluate(() => [...document.querySelectorAll('#preset optgroup:not(:first-child) option')].map(o => o.textContent));
+      check(opts.length > 10 && opts.every(o => /\d+ \/ \d+ ms/.test(o)), name + ' every golfer label has its times: ' + opts[opts.length - 1]);
+      check(opts.some(o => /^24\/8 · Pro golfers TW, EE, FC · 800 \/ 267 ms$/.test(o)), name + ' golfers are named by initials');
+      check(!/tour tempo|novosel|woods|matsuyama/i.test(await p.evaluate(() => document.body.innerText + [...document.querySelectorAll('option, optgroup')].map(o => o.textContent + o.label).join(' '))), name + ' no brand or golfer names on the page');
+      check(/^800 \/ 267 ms · /.test(await p.textContent('#g-eyebrow')), name + ' the card shows the times: ' + await p.textContent('#g-eyebrow')); }
+    const val = await p.evaluate(() => [...document.querySelectorAll('#preset option')].find(o => /Pro golfer HM/.test(o.textContent))?.value);
+    // Picking a golfer changes the card's times and the graph shows the change.
+    if (val) { await p.selectOption('#preset', val); check(await p.evaluate(() => document.getElementById('canvas-wrap').classList.contains('updated')), name + ' the graph lights up when a golfer is picked'); await shot(p, `phone-updated-${name}.png`);
+      check(/^1015 \/ 240 ms \+200 · /.test(await p.textContent('#g-eyebrow')), name + ' the card follows: ' + await p.textContent('#g-eyebrow'));
+      await p.waitForTimeout(1100); check(!(await p.evaluate(() => document.getElementById('canvas-wrap').classList.contains('updated'))), name + ' and settles'); }
     if (val) { await p.selectOption('#preset', val); await p.waitForTimeout(400); if (name === 'chromium') await shot(p, 'phone-pause.png'); }
     await p.context().close();
     p = await page(b, 375, 548); m = await metrics(p); console.log(name, 'SE', JSON.stringify(m));

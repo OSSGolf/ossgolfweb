@@ -221,6 +221,7 @@ header.site {
   overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
   font: 600 10.5px/20px var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted);
 }
+.g-ms { font-weight: 700; letter-spacing: 0; text-transform: none; color: var(--text); font-variant-numeric: tabular-nums; }
 
 /* ---------- The metronome's face ----------
    One steady click, shown the way a metronome app shows it: the tempo as one big number, lights
@@ -267,6 +268,9 @@ body.metro-mode { --rail-h: 0px; }
   touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
   overflow: hidden;
 }
+/* A new tempo was picked: the frame lights up and fades with the curve inside it. */
+.canvas-wrap.updated { animation: wrap-updated 0.9s ease-out; }
+@keyframes wrap-updated { from { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-wash-2); } }
 #curve { position: absolute; left: 0; top: 0; display: block; cursor: crosshair; }
 #curve.grab { cursor: grab; }
 #curve.grabbing { cursor: grabbing; }

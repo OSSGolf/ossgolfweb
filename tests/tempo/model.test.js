@@ -125,12 +125,12 @@ test("the measured tour means and each range's centre sit inside their range", (
     const e = presetById(id);
     assert.ok(tourCheck({ club, backMs: e.back, downMs: e.down }).inRange, `${id} out of the ${club} range`);
   }
-  assert.equal(tourCheck({ club: "putt", backMs: 977, downMs: 444 }).back, "slow", "Loren Roberts is slower than most");
-  const t30 = presetById("tempo30"); // Tour Tempo's slowest count: a tour backswing, a downswing slower than measured
+  assert.equal(tourCheck({ club: "putt", backMs: 977, downMs: 444 }).back, "slow", "pro golfer LR is slower than most");
+  const t30 = presetById("tempo30"); // the slowest frame count: a tour backswing, a downswing slower than measured
   assert.deepEqual([tourCheck({ club: "full", backMs: t30.back, downMs: t30.down }).back, tourCheck({ club: "full", backMs: t30.back, downMs: t30.down }).down], ["in", "slow"]);
 });
 
-test("Tour Tempo spans 21/7 to 30/10 as published", () => {
+test("the frame counts span 21/7 to 30/10", () => {
   assert.equal(presetById("tempo30").back, 1000);
   assert.equal(presetById("tempo30").down, 333);
 });
@@ -213,7 +213,7 @@ test("click: normalize keeps the mode and holds bpm to 30 to 240, whole numbers"
 });
 
 test("tour bpm: one beat is the whole swing, takeaway on a click and impact on the next", () => {
-  // Tour Tempo frame counts at 30 fps.
+  // Frame counts at 30 fps.
   assert.equal(bpmOfSwing(framesToMs(18), framesToMs(6)), 75);
   assert.equal(bpmOfSwing(framesToMs(21), framesToMs(7)), 64);
   assert.equal(bpmOfSwing(framesToMs(24), framesToMs(8)), 56);
@@ -224,11 +224,33 @@ test("tour bpm: one beat is the whole swing, takeaway on a click and impact on t
     assert.ok(b.lo < b.average && b.average < b.hi, club);
     assert.ok(b.source.length > 10);
   }
-  // Full swing: Novosel's slowest and quickest tour tempos, and the TPI tour average with a driver.
+  // Full swing: the slowest and quickest tour frame counts, and the TPI tour average with a driver.
   assert.deepEqual([TOUR_BPM.full.lo, TOUR_BPM.full.hi, TOUR_BPM.full.average], [45, 64, bpmOfSwing(847, 265)]);
   assert.equal(TOUR_BPM.full.average, 54);
   // Putting: Marquardt's 99 tour players.
   assert.equal(TOUR_BPM.putt.average, bpmOfSwing(670, 317));
   // A new metronome starts on the tour full-swing average.
   assert.equal(defaultSpec().bpm, TOUR_BPM.full.average);
+});
+
+// ---------- what the page calls things ----------
+import { TOUR_BANDS as BANDS, golferLabel } from "../../_site/utilities/tempo/engine/presets.js";
+
+test("copy: no trainer brand, and golfers are 'Pro golfer' with initials", () => {
+  const texts = [...PRESETS.flatMap(g => [g.label, g.source, ...g.entries.map(e => e.label)]),
+    ...Object.values(TOUR_BPM).map(b => b.source), ...Object.values(BANDS).map(b => b.note)];
+  const surnames = /Woods|Els\b|Couples|Nicklaus|Hogan|Player\b|DeChambeau|Crenshaw|Toms|Jones|Conners|Rahm|McIlroy|Scheffler|Smith|Matsuyama|Young|\bIm\b|Roberts|Norman|Novosel/;
+  for (const t of texts) {
+    assert.ok(!/tour tempo/i.test(t), `"${t}" has the brand in it`);
+    assert.ok(!surnames.test(t), `"${t}" has a golfer's name in it`);
+  }
+  assert.equal(presetById("tempo24").label, "24/8 · Pro golfers TW, EE, FC");
+  assert.equal(presetById("matsuyama").label, "Pro golfer HM");
+  assert.equal(presetById("woods").label, "Pro golfer TW");
+});
+
+test("copy: a golfer's label carries the times in ms", () => {
+  assert.equal(golferLabel(presetById("tempo24")), "24/8 · Pro golfers TW, EE, FC · 800 / 267 ms");
+  assert.equal(golferLabel(presetById("matsuyama")), "Pro golfer HM · 1015 / 240 ms, 200 ms pause");
+  for (const g of PRESETS) for (const e of g.entries) assert.match(golferLabel(e), new RegExp(`${e.back} / ${e.down} ms`));
 });

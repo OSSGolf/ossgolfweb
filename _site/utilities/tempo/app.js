@@ -1,7 +1,7 @@
 // The Tempo page: wiring between the spec, the metronome face, the golfer card, the curve editor,
 // the stage tiles and the stage panel (a bottom sheet on a phone, inline on desktop).
 import { defaultSpec, normalize, timeline, countGap, shapeName, SHAPES, VOICES, IMPACTS, TONE_VOICES, CLUBS } from "./engine/model.js";
-import { PRESETS, presetById, TOUR_BANDS, TOUR_BPM } from "./engine/presets.js";
+import { PRESETS, presetById, golferLabel, TOUR_BANDS, TOUR_BPM } from "./engine/presets.js";
 import { Player } from "./engine/player.js";
 import { practiceTrack } from "./engine/wav.js";
 import { CurveEditor } from "./editor.js";
@@ -190,6 +190,7 @@ function setClub(club) {
   set(patch, { commit: true });
   buildPresetOptions();
   refresh();
+  if (!metro()) editor.flash();
   if (metro()) toast(`${CLUB_LABEL[club]}: tour average ${TOUR_BPM[club].average} bpm`);
   else if (centre) toast(`${CLUB_LABEL[club]}: starting from ${centre.label}`);
 }
@@ -205,12 +206,12 @@ const mineMatches = s => mine && mine.back === s.backMs && mine.down === s.downM
 function buildPresetOptions() {
   presetSel.innerHTML = "";
   const yours = h("optgroup", { label: "Yours" });
-  yours.append(mine ? h("option", { value: "mine" }, "My tempo") : h("option", { value: "mine", disabled: true }, "My tempo (not saved yet)"));
+  yours.append(mine ? h("option", { value: "mine" }, golferLabel({ label: "My tempo", ...mine })) : h("option", { value: "mine", disabled: true }, "My tempo (not saved yet)"));
   yours.append(h("option", { value: "custom" }, "Custom"));
   presetSel.append(yours);
   for (const g of presetsForClub(state.spec.club)) {
     const og = h("optgroup", { label: g.label });
-    for (const e of g.entries) og.append(h("option", { value: e.id }, e.label));
+    for (const e of g.entries) og.append(h("option", { value: e.id }, golferLabel(e)));
     presetSel.append(og);
   }
 }
@@ -220,28 +221,31 @@ presetSel.addEventListener("change", () => {
   else if (v !== "custom") { const e = presetById(v); if (e) set({ backMs: e.back, downMs: e.down, pauseMs: e.pause ?? 0 }, { commit: true }); }
   if (v !== "custom") buildPresetOptions();
   refresh();
+  editor.flash();
 });
+/** The times as the card and the picker show them: "1015 / 240 ms +200". */
+const timesText = s => `${s.backMs} / ${s.downMs} ms${s.pauseMs ? ` +${s.pauseMs}` : ""}`;
 /**
- * The card's name and its source line. The club switch sits on the card, so the source leaves the
- * club out: "24/8 · Tiger Woods, Els, Couples" in "Full swing · Tour Tempo" reads as
- * "Tiger Woods, Els, Couples" from "Tour Tempo · 24/8".
+ * The card's name and the line under it, which leads with the times in ms so they follow the curve
+ * as it is dragged. A frame count moves to that line: "24/8 · Pro golfers TW, EE, FC" reads as
+ * "Pro golfers TW, EE, FC" over "800 / 267 ms · 24/8".
  */
 function golferText(s, m) {
-  if (mineMatches(s)) return { eye: "Saved on this device", name: "My Tempo" };
-  if (!m) return { eye: "Your own times", name: "Custom" };
-  const group = cap(m.group.label.split(" · ").slice(1).join(" · "));
+  const times = timesText(s);
+  if (mineMatches(s)) return { times, eye: "saved here", name: "My Tempo" };
+  if (!m) return { times, eye: "your own", name: "Custom" };
   const [first, ...rest] = m.label.split(" · ");
-  if (/^\d+\/\d+$/.test(first) && rest.length) return { eye: `${group} · ${first}`, name: cap(rest.join(" · ")) };
-  return { eye: group, name: m.label };
+  if (/^\d+\/\d+$/.test(first) && rest.length) return { times, eye: first, name: cap(rest.join(" · ")) };
+  return { times, eye: m.group.label.split(" · ").slice(1).join(" · "), name: m.label };
 }
 function syncPreset() {
   const s = state.spec, m = matchInClub(s);
   const val = mineMatches(s) ? "mine" : m ? m.id : "custom";
   if (presetSel.value !== val) presetSel.value = val;
   const g = golferText(s, m);
-  $("g-eyebrow").textContent = g.eye;
+  $("g-eyebrow").replaceChildren(h("b", { class: "g-ms" }, g.times), ` · ${g.eye}`);
   $("g-name").textContent = g.name;
-  $("golfer").title = `${g.name}, ${g.eye}`;
+  $("golfer").title = `${g.name}, ${g.times}, ${g.eye}`;
   $("g-back").textContent = s.backMs;
   $("g-pause").textContent = s.pauseMs ? `, pause ${s.pauseMs} ms` : "";
   $("g-down").textContent = s.downMs;

@@ -24,7 +24,7 @@ const sets = [
   { title: "Metronome Voices", note: "A steady click at 54 beats a minute, the tour full swing average: start back on one click, hit on the next. Eight beats each.", items:
     [["marimba", "Marimba"], ["tine", "Tine (FM electric piano)"], ["bell", "Bell (FM)"], ["pluck", "Pluck (FM)"], ["kalimba", "Kalimba"], ["woodblock", "Wood block"], ["soft", "Soft"], ["drop", "Drop"]].map(([toneVoice, label]) =>
       ({ file: `metronome-${toneVoice}`, label, reps: 8, spec: { ...base, sound: "click", bpm: TOUR_BPM.full.average, toneVoice } })) },
-  { title: "Tour Tempos", note: "Marimba click at the slow end, the average and the fast end of each tour range. Eight beats each.", items:
+  { title: "Tour Ranges", note: "Marimba click at the slow end, the average and the fast end of each tour range. Eight beats each.", items:
     [["full", "Full swing"], ["short", "Short game"], ["putt", "Putting"]].flatMap(([club, name]) =>
       [["lo", "slow end"], ["average", club === "short" ? "middle" : "average"], ["hi", "fast end"]].map(([k, what]) =>
         ({ file: `tour-${club}-${k}`, label: `${name}, ${what}: ${TOUR_BPM[club][k]} bpm`, reps: 8, spec: { ...base, club, sound: "click", bpm: TOUR_BPM[club][k] } }))) },
@@ -44,8 +44,8 @@ const sets = [
     { file: "stereo-subtle", label: "Subtle (the default)", spec: { ...base, pan: 0.3 } },
     { file: "stereo-wide", label: "Wide", spec: { ...base, pan: 0.6 } },
   ].map(x => ({ ...x, reps: 2 })) },
-  { title: "Pause at the Top", note: "Hideki Matsuyama as reported: 1015 / 240 ms with a 200 ms pause.", items: [
-    { file: "pause-matsuyama", label: "Matsuyama, flush iron", spec: { ...base, ...tempo("matsuyama"), impact: "flush" }, reps: 2 },
+  { title: "Pause at the Top", note: "Pro golfer HM as reported: 1015 / 240 ms with a 200 ms pause.", items: [
+    { file: "pause-matsuyama", label: "Pro golfer HM, flush iron", spec: { ...base, ...tempo("matsuyama"), impact: "flush" }, reps: 2 },
   ] },
 ];
 

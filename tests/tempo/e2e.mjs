@@ -11,12 +11,15 @@ const SITE = (process.env.TEMPO_URL ?? "http://127.0.0.1:8641").replace(/\/$/, "
 const OUT = process.env.SHOTS ? process.env.SHOTS.replace(/\/?$/, "/") : null;
 const STORE = "ossgolf-tempo";
 const shot = (p, name, o = {}) => OUT ? p.screenshot({ path: OUT + name, ...o }) : null;
+// A filtering proxy between the browser and the site can add 'self' to the policy's default-src
+// 'none', and the browser then warns about the pair. That is the proxy's edit, not the page's.
+const proxyNoise = t => /Content[- ]Security[- ]Policy directive 'default-src'/.test(t) && /'none'/.test(t);
 const fails = [], ok = m => console.log('ok  ', m), bad = m => { fails.push(m); console.log('FAIL', m); };
 const check = (c, m) => c ? ok(m) : bad(m);
 async function page(browser, w, h, touch = true) {
   const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 2, hasTouch: touch, isMobile: touch });
   const p = await ctx.newPage();
-  p.on('pageerror', e => bad('pageerror ' + e.message)); p.on('console', m => { if (m.type() === 'error') bad('console ' + m.text()); });
+  p.on('pageerror', e => bad('pageerror ' + e.message)); p.on('console', m => { if (m.type() === 'error' && !proxyNoise(m.text())) bad('console ' + m.text()); });
   await p.goto(URL); await p.waitForTimeout(500);
   if (!(await p.evaluate(() => document.querySelector('.tabs-mode [data-mode=click]').getAttribute('aria-selected') === 'true'))) bad('first visit does not open on the metronome');
   return p;

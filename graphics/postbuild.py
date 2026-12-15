@@ -12,7 +12,12 @@ It also removes the causes of layout shift: every image and video gets explicit 
 (so the browser reserves its space before it loads), and the header font is embedded in the page
 itself, cut down to the dozen letters the wordmark uses, so the header never renders in a
 stand-in font first. In the head it adds PNG and ICO icon links, drops the duplicate small
-twitter:card, and cuts descriptions off where they run into an image's text. Safe to run twice. Needs fontTools with brotli.
+twitter:card, and cuts descriptions off where they run into an image's text.
+
+The utilities (small apps under _site/utilities/, written by hand and left alone by RSS Lobster)
+get a "Utilities" link in every header, a list page at /utilities/ made from the homepage so it
+keeps the site's look, and their lines in the sitemap. Safe to run twice. Needs fontTools with
+brotli.
 """
 import base64
 import html
@@ -39,6 +44,14 @@ GITHUB_ICON = (
     '1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>'
 )
 
+# The apps under _site/utilities/, in the order the list page shows them.
+UTILITIES = [
+    {"href": "/utilities/tempo/", "title": "Tempo",
+     "text": "A metronome set to tour swing tempos, and a swing sound you can shape, loop and "
+             "download as a practice track."},
+]
+UTILITIES_TEXT = "Small golf tools that run in your browser. Everything they make is made on your device."
+
 RSS_LINK = re.compile(r'<a href="/feed\.xml" class="header-rss".*?</a>', re.S)
 HEADER = re.compile(r"(<body>.*?<header>)(.*?)(</header>)", re.S)
 
@@ -50,7 +63,8 @@ def patch(page: str) -> str:
     inner = m.group(2)
     github = (f'<a href="{html.escape(CONFIG["authorUrl"])}" class="header-gh" '
               f'aria-label="{html.escape(CONFIG["author"])} on GitHub">{GITHUB_ICON}</a>')
-    inner, n = RSS_LINK.subn(lambda r: f'<span class="header-links">{github}{r.group(0)}</span>', inner, count=1)
+    utilities = '<a href="/utilities/" class="header-util">Utilities</a>'
+    inner, n = RSS_LINK.subn(lambda r: f'<span class="header-links">{utilities}{github}{r.group(0)}</span>', inner, count=1)
     if n != 1:
         raise SystemExit("could not find the RSS link in a page header; has RSS Lobster's markup changed?")
     if "<p>" not in inner:  # post pages have no description line of their own
@@ -156,12 +170,54 @@ def fix_head(page: str) -> str:
     return DESCRIPTION.sub(lambda m: m.group(1) + IMAGE_TEXT.sub("", m.group(2)) + m.group(3), page)
 
 
+def utilities_page(home: str) -> str:
+    """The list of utilities, made from the finished homepage: the same head, header and footer
+    with the post list swapped for the list of apps. It has no search, so no script."""
+    url = f'https://{CONFIG["domain"]}/utilities/'
+    title = f'Utilities | {CONFIG["title"]}'
+    page = re.sub(r"<title>.*?</title>", f"<title>{html.escape(title)}</title>", home, count=1)
+    page = re.sub(r'(<meta (?:property="og:title"|name="twitter:title") content=")[^"]*(")',
+                  lambda m: m.group(1) + "Utilities" + m.group(2), page)
+    page = DESCRIPTION.sub(lambda m: m.group(1) + html.escape(UTILITIES_TEXT) + m.group(3), page)
+    page = re.sub(r'(<meta property="og:url" content=")[^"]*(")', lambda m: m.group(1) + url + m.group(2), page)
+    page = page.replace("</title>", f'</title>\n  <link rel="canonical" href="{url}">', 1)
+    # One h1 a page: here it is "Utilities", so the site name in the header is plain text.
+    page = re.sub(r'<h1 class="site-name">(.*?)</h1>', r'<span class="site-name">\1</span>', page, count=1)
+    items = "\n".join(
+        f'    <article>\n      <h2><a href="{u["href"]}">{html.escape(u["title"])}</a></h2>\n'
+        f'      <p>{html.escape(u["text"])}</p>\n    </article>' for u in UTILITIES)
+    main = (f'<main id="main">\n    <h1 class="page-title">Utilities</h1>\n'
+            f'    <p class="page-lead">{html.escape(UTILITIES_TEXT)}</p>\n{items}\n  </main>')
+    page, n = re.subn(r'<main id="main">.*?</main>', lambda m: main, page, count=1, flags=re.S)
+    if n != 1:
+        raise SystemExit("could not find <main> on the homepage; has RSS Lobster's markup changed?")
+    return re.sub(r"<script>.*?</script>\s*", "", page, flags=re.S)
+
+
+def add_to_sitemap(sitemap: str) -> str:
+    """List the utilities in the sitemap RSS Lobster wrote."""
+    for path in ["/utilities/"] + [u["href"] for u in UTILITIES]:
+        loc = f'<loc>https://{CONFIG["domain"]}{path}</loc>'
+        if loc not in sitemap:
+            entry = f"  <url>\n    {loc}\n    <changefreq>monthly</changefreq>\n    <priority>0.8</priority>\n  </url>\n"
+            sitemap = sitemap.replace("</urlset>", entry + "</urlset>", 1)
+    return sitemap
+
+
 if __name__ == "__main__":
     changed = 0
+    hand_made = SITE / "utilities"
     for path in sorted(SITE.rglob("*.html")):
+        if hand_made in path.parents and path.parent != hand_made:
+            continue  # an app's own page: not RSS Lobster's markup
         before = path.read_text()
         after = fix_head(inline_font(size_media(patch(before))))
         if after != before:
             path.write_text(after)
             changed += 1
     print(f"applied the site header, head tag and layout-shift fixes to {changed} pages")
+    hand_made.mkdir(exist_ok=True)
+    (hand_made / "index.html").write_text(utilities_page((SITE / "index.html").read_text()))
+    sitemap = SITE / "sitemap.xml"
+    sitemap.write_text(add_to_sitemap(sitemap.read_text()))
+    print(f"wrote the utilities page ({len(UTILITIES)} listed) and its sitemap lines")

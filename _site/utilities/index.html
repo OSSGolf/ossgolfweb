@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Utilities | OSSGolf</title>
+  <link rel="canonical" href="https://ossgolf.com/utilities/">
+  <meta name="description" content="Small golf tools that run in your browser. Everything they make is made on your device.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2016%2016%22%20shape-rendering%3D%22crispEdges%22%3E%3Crect%20x%3D%221%22%20y%3D%220%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%222%22%20y%3D%220%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%223%22%20y%3D%220%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%224%22%20y%3D%220%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%225%22%20y%3D%220%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%226%22%20y%3D%220%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%227%22%20y%3D%220%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%228%22%20y%3D%220%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%229%22%20y%3D%220%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%2210%22%20y%3D%220%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%2211%22%20y%3D%220%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%2212%22%20y%3D%220%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%2213%22%20y%3D%220%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%2214%22%20y%3D%220%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%220%22%20y%3D%221%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%221%22%20y%3D%221%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%222%22%20y%3D%221%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%223%22%20y%3D%221%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%224%22%20y%3D%221%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%225%22%20y%3D%221%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%226%22%20y%3D%221%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%227%22%20y%3D%221%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%228%22%20y%3D%221%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%229%22%20y%3D%221%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%2210%22%20y%3D%221%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%2211%22%20y%3D%221%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%2212%22%20y%3D%221%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%2213%22%20y%3D%221%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%2214%22%20y%3D%221%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%2215%22%20y%3D%221%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%220%22%20y%3D%222%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%221%22%20y%3D%222%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%223%22%20y%3D%222%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%224%22%20y%3D%222%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%225%22%20y%3D%222%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%226%22%20y%3D%222%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%227%22%20y%3D%222%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%228%22%20y%3D%222%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%229%22%20y%3D%222%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%2210%22%20y%3D%222%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%2211%22%20y%3D%222%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%2212%22%20y%3D%222%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%2213%22%20y%3D%222%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%2214%22%20y%3D%222%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%2215%22%20y%3D%222%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%220%22%20y%3D%223%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%221%22%20y%3D%223%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%222%22%20y%3D%223%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%223%22%20y%3D%223%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%224%22%20y%3D%223%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%225%22%20y%3D%223%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%226%22%20y%3D%223%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%227%22%20y%3D%223%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%228%22%20y%3D%223%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%229%22%20y%3D%223%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%2210%22%20y%3D%223%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%2211%22%20y%3D%223%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%2212%22%20y%3D%223%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%2213%22%20y%3D%223%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%2214%22%20y%3D%223%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%2215%22%20y%3D%223%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%220%22%20y%3D%224%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%221%22%20y%3D%224%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%222%22%20y%3D%224%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%2335c46a%22/%3E%3Crect%20x%3D%223%22%20y%3D%224%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%2335c46a%22/%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%225%22%20y%3D%224%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%226%22%20y%3D%224%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%227%22%20y%3D%224%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%228%22%20y%3D%224%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%229%22%20y%3D%224%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%2210%22%20y%3D%224%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23FFFFFF%22/%3E%3Crect%20x%3D%2211%22%20y%3D%224%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23e0281e%22/%3E%3Crect%20x%3D%2212%22%20y%3D%224%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23e0281e%22/%3E%3Crect%20x%3D%2213%22%20y%3D%224%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%2214%22%20y%3D%224%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%2215%22%20y%3D%224%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%220%22%20y%3D%225%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%221%22%20y%3D%225%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%222%22%20y%3D%225%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%223%22%20y%3D%225%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%2335c46a%22/%3E%3Crect%20x%3D%224%22%20y%3D%225%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%2335c46a%22/%3E%3Crect%20x%3D%225%22%20y%3D%225%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%226%22%20y%3D%225%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%227%22%20y%3D%225%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%228%22%20y%3D%225%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%229%22%20y%3D%225%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%2210%22%20y%3D%225%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23FFFFFF%22/%3E%3Crect%20x%3D%2211%22%20y%3D%225%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23e0281e%22/%3E%3Crect%20x%3D%2212%22%20y%3D%225%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23e0281e%22/%3E%3Crect%20x%3D%2213%22%20y%3D%225%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23e0281e%22/%3E%3Crect%20x%3D%2214%22%20y%3D%225%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23e0281e%22/%3E%3Crect%20x%3D%2215%22%20y%3D%225%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%220%22%20y%3D%226%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%221%22%20y%3D%226%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%222%22%20y%3D%226%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%223%22%20y%3D%226%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%224%22%20y%3D%226%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%2335c46a%22/%3E%3Crect%20x%3D%225%22%20y%3D%226%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%2335c46a%22/%3E%3Crect%20x%3D%226%22%20y%3D%226%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%227%22%20y%3D%226%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%228%22%20y%3D%226%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%229%22%20y%3D%226%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%2210%22%20y%3D%226%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23FFFFFF%22/%3E%3Crect%20x%3D%2211%22%20y%3D%226%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23e0281e%22/%3E%3Crect%20x%3D%2212%22%20y%3D%226%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23e0281e%22/%3E%3Crect%20x%3D%2213%22%20y%3D%226%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23e0281e%22/%3E%3Crect%20x%3D%2214%22%20y%3D%226%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23e0281e%22/%3E%3Crect%20x%3D%2215%22%20y%3D%226%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%220%22%20y%3D%227%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%221%22%20y%3D%227%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%222%22%20y%3D%227%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%223%22%20y%3D%227%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%224%22%20y%3D%227%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%225%22%20y%3D%227%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%2335c46a%22/%3E%3Crect%20x%3D%226%22%20y%3D%227%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%2335c46a%22/%3E%3Crect%20x%3D%227%22%20y%3D%227%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%228%22%20y%3D%227%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%229%22%20y%3D%227%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%2210%22%20y%3D%227%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23FFFFFF%22/%3E%3Crect%20x%3D%2211%22%20y%3D%227%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23e0281e%22/%3E%3Crect%20x%3D%2212%22%20y%3D%227%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23e0281e%22/%3E%3Crect%20x%3D%2213%22%20y%3D%227%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%2214%22%20y%3D%227%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%2215%22%20y%3D%227%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%220%22%20y%3D%228%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%221%22%20y%3D%228%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%222%22%20y%3D%228%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%223%22%20y%3D%228%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%224%22%20y%3D%228%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%225%22%20y%3D%228%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%2335c46a%22/%3E%3Crect%20x%3D%226%22%20y%3D%228%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%2335c46a%22/%3E%3Crect%20x%3D%227%22%20y%3D%228%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%228%22%20y%3D%228%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%229%22%20y%3D%228%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%2210%22%20y%3D%228%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23FFFFFF%22/%3E%3Crect%20x%3D%2211%22%20y%3D%228%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%2212%22%20y%3D%228%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%2213%22%20y%3D%228%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%2214%22%20y%3D%228%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%2215%22%20y%3D%228%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%220%22%20y%3D%229%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%221%22%20y%3D%229%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%222%22%20y%3D%229%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%223%22%20y%3D%229%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%224%22%20y%3D%229%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%2335c46a%22/%3E%3Crect%20x%3D%225%22%20y%3D%229%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%2335c46a%22/%3E%3Crect%20x%3D%226%22%20y%3D%229%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%227%22%20y%3D%229%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%228%22%20y%3D%229%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%229%22%20y%3D%229%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%2210%22%20y%3D%229%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23FFFFFF%22/%3E%3Crect%20x%3D%2211%22%20y%3D%229%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%2212%22%20y%3D%229%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%2213%22%20y%3D%229%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%2214%22%20y%3D%229%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%2215%22%20y%3D%229%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%220%22%20y%3D%2210%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%221%22%20y%3D%2210%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%222%22%20y%3D%2210%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%223%22%20y%3D%2210%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%2335c46a%22/%3E%3Crect%20x%3D%224%22%20y%3D%2210%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%2335c46a%22/%3E%3Crect%20x%3D%225%22%20y%3D%2210%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%226%22%20y%3D%2210%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%227%22%20y%3D%2210%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%228%22%20y%3D%2210%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%229%22%20y%3D%2210%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%2210%22%20y%3D%2210%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23FFFFFF%22/%3E%3Crect%20x%3D%2211%22%20y%3D%2210%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%2212%22%20y%3D%2210%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%2213%22%20y%3D%2210%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%2214%22%20y%3D%2210%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%2215%22%20y%3D%2210%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%220%22%20y%3D%2211%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%221%22%20y%3D%2211%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%222%22%20y%3D%2211%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%2335c46a%22/%3E%3Crect%20x%3D%223%22%20y%3D%2211%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%2335c46a%22/%3E%3Crect%20x%3D%224%22%20y%3D%2211%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%225%22%20y%3D%2211%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%226%22%20y%3D%2211%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%227%22%20y%3D%2211%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%228%22%20y%3D%2211%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%229%22%20y%3D%2211%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%2210%22%20y%3D%2211%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23FFFFFF%22/%3E%3Crect%20x%3D%2211%22%20y%3D%2211%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%2212%22%20y%3D%2211%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%2213%22%20y%3D%2211%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%2214%22%20y%3D%2211%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%2215%22%20y%3D%2211%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%220%22%20y%3D%2212%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%221%22%20y%3D%2212%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%222%22%20y%3D%2212%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%223%22%20y%3D%2212%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%224%22%20y%3D%2212%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%225%22%20y%3D%2212%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%226%22%20y%3D%2212%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%227%22%20y%3D%2212%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%228%22%20y%3D%2212%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%229%22%20y%3D%2212%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%2210%22%20y%3D%2212%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%2211%22%20y%3D%2212%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%2212%22%20y%3D%2212%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%2213%22%20y%3D%2212%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%2214%22%20y%3D%2212%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%2215%22%20y%3D%2212%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%220%22%20y%3D%2213%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%221%22%20y%3D%2213%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%222%22%20y%3D%2213%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%223%22%20y%3D%2213%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%224%22%20y%3D%2213%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%225%22%20y%3D%2213%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%226%22%20y%3D%2213%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%227%22%20y%3D%2213%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%228%22%20y%3D%2213%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%229%22%20y%3D%2213%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%2210%22%20y%3D%2213%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%2211%22%20y%3D%2213%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%2212%22%20y%3D%2213%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%2213%22%20y%3D%2213%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%2214%22%20y%3D%2213%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%2215%22%20y%3D%2213%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%220%22%20y%3D%2214%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%221%22%20y%3D%2214%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%222%22%20y%3D%2214%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%223%22%20y%3D%2214%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%224%22%20y%3D%2214%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%225%22%20y%3D%2214%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%226%22%20y%3D%2214%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%227%22%20y%3D%2214%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%228%22%20y%3D%2214%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%229%22%20y%3D%2214%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%2210%22%20y%3D%2214%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%2211%22%20y%3D%2214%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%2212%22%20y%3D%2214%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%2213%22%20y%3D%2214%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%2214%22%20y%3D%2214%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%2215%22%20y%3D%2214%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%221%22%20y%3D%2215%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%222%22%20y%3D%2215%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%223%22%20y%3D%2215%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%224%22%20y%3D%2215%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%225%22%20y%3D%2215%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%226%22%20y%3D%2215%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%227%22%20y%3D%2215%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%228%22%20y%3D%2215%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%229%22%20y%3D%2215%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%2210%22%20y%3D%2215%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%2211%22%20y%3D%2215%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%2212%22%20y%3D%2215%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%2213%22%20y%3D%2215%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3Crect%20x%3D%2214%22%20y%3D%2215%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23222222%22/%3E%3C/svg%3E">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" type="image/png" sizes="512x512" href="/icon.png">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/icon.png">
+  <meta name="theme-color" content="#0e1712">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Utilities">
+  <meta property="og:description" content="Small golf tools that run in your browser. Everything they make is made on your device.">
+  <meta property="og:url" content="https://ossgolf.com/utilities/">
+  <meta property="og:site_name" content="OSSGolf">
+  <meta property="og:locale" content="en">
+  <meta property="og:image" content="https://ossgolf.com/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Utilities">
+  <meta name="twitter:description" content="Small golf tools that run in your browser. Everything they make is made on your device.">
+  <meta name="twitter:image" content="https://ossgolf.com/og-image.png">
+  <link rel="alternate" type="application/rss+xml" title="OSSGolf" href="/feed.xml">
+  <link rel="alternate" type="application/feed+json" title="OSSGolf" href="/feed.json">
+  <style>:root {
+  --font-body: Charter, "Bitstream Charter", "Sitka Text", Cambria, serif;
+  --font-heading: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-size: 18px;
+  --line-height: 1.6;
+  --max-width: 640px;
+  --color-text: #e6ead9;
+  --color-bg: #0e1712;
+  --color-accent: #8fd46b;
+  --color-link: #8fd46b;
+  --color-visited: #b4cf9f;
+  --color-muted: #8fa094;
+  --color-border: #27382e;
+  --border-radius: 0px;
+  --shiki-foreground: #383a42;
+  --shiki-background: color-mix(in srgb, #222222 5%, transparent);
+  --shiki-token-constant: #986801;
+  --shiki-token-string: #50a14f;
+  --shiki-token-comment: #a0a1a7;
+  --shiki-token-keyword: #a626a4;
+  --shiki-token-parameter: #383a42;
+  --shiki-token-function: #4078f2;
+  --shiki-token-string-expression: #50a14f;
+  --shiki-token-punctuation: #383a42;
+  --shiki-token-link: #0000EE;
+}
+
+/*
+ * rsslobster — retro web, modern rigor.
+ *
+ * This stylesheet is the product. Every rule earns its place.
+ * No framework. No utility classes. Just considered CSS for
+ * pages that are meant to be read.
+ */
+
+/* === Reset === */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* === Document === */
+html {
+  font-size: var(--font-size);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  hanging-punctuation: first last;
+}
+
+body {
+  font-family: var(--font-body);
+  line-height: var(--line-height);
+  color: var(--color-text);
+  background: var(--color-bg);
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 2rem 1rem;
+  overflow-wrap: break-word;
+  word-break: break-word;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* === Typography === */
+h1, h2, h3 {
+  font-family: var(--font-heading);
+  line-height: 1.2;
+  margin-top: 1.5em;
+  margin-bottom: 0.5em;
+  text-wrap: balance;
+}
+
+h1 { font-size: 1.8rem; letter-spacing: -0.02em; }
+h2 { font-size: 1.4rem; letter-spacing: -0.01em; }
+h3 { font-size: 1.15rem; }
+
+p {
+  margin-bottom: 1em;
+  text-wrap: pretty;
+}
+
+/* === Links — the soul of the web === */
+a {
+  color: var(--color-link);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+}
+
+a:visited {
+  color: var(--color-visited);
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--color-link);
+  outline-offset: 2px;
+  border-radius: var(--border-radius);
+}
+
+/* === Horizontal rule — the great separator === */
+hr {
+  border: none;
+  border-top: 1px solid var(--color-border);
+  margin: 2rem 0;
+}
+
+/* === Images — responsive, no-nonsense === */
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  border-radius: var(--border-radius);
+}
+
+/* === Video / audio — responsive, no-nonsense === */
+video {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 1.5rem 0;
+  border-radius: var(--border-radius);
+  background: #000;
+}
+
+audio {
+  width: 100%;
+  margin: 1.5rem 0;
+}
+
+/* === Blockquotes — indented, distinct === */
+blockquote {
+  border-left: 3px solid var(--color-border);
+  padding-left: 1em;
+  margin: 1em 0;
+  color: var(--color-muted);
+  font-style: italic;
+}
+
+/* === Code — monospace stands out === */
+code {
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, Courier, monospace;
+  font-size: 0.9em;
+  background: var(--color-border);
+  background: color-mix(in srgb, var(--color-text) 8%, transparent);
+  padding: 0.1em 0.3em;
+  border-radius: var(--border-radius);
+}
+
+pre {
+  overflow-x: auto;
+  padding: 1em;
+  margin: 1em 0;
+  background: var(--color-border);
+  background: color-mix(in srgb, var(--color-text) 5%, transparent);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius);
+}
+
+pre code {
+  background: none;
+  padding: 0;
+}
+
+/* === Tables === */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.5rem 0;
+  font-size: 0.9rem;
+}
+
+th, td {
+  text-align: left;
+  padding: 0.6rem 0.75rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+th {
+  font-weight: 600;
+  color: var(--color-muted);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+tr:last-child td {
+  border-bottom: none;
+}
+
+@media (max-width: 480px) {
+  table { font-size: 0.8rem; }
+  th, td { padding: 0.4rem 0.5rem; }
+}
+
+/* === Shiki code blocks — override pre defaults with shiki vars === */
+pre.shiki {
+  background: var(--shiki-background) !important;
+  border: 1px solid var(--color-border);
+}
+
+/* === Math (MathML) === */
+math {
+  font-size: 1.1em;
+}
+
+math[display="block"] {
+  display: block;
+  text-align: center;
+  margin: 1em 0;
+  overflow-x: auto;
+}
+
+/* === Lists — properly indented === */
+ul, ol {
+  padding-left: 1.5em;
+  margin-bottom: 1em;
+}
+
+li { margin-bottom: 0.25em; }
+
+li::marker {
+  color: var(--color-muted);
+}
+
+/* === Article — the atomic unit of a feed === */
+article {
+  margin-bottom: 2.5rem;
+  padding-bottom: 2.5rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+article:last-child {
+  border-bottom: none;
+}
+
+/* === Meta — timestamps, bylines === */
+time, .meta {
+  color: var(--color-muted);
+  font-size: 0.85rem;
+  font-family: var(--font-heading);
+  letter-spacing: 0.02em;
+}
+
+/* === Tags — small, quiet, clickable === */
+.tag {
+  display: inline-block;
+  padding: 0.2rem 0.5rem;
+  font-size: 0.75rem;
+  font-family: var(--font-heading);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius);
+  color: var(--color-muted);
+  text-decoration: none;
+  margin-right: 0.25rem;
+  margin-top: 0.25rem;
+}
+
+/* === Carousel — horizontal scroll, snap === */
+.carousel {
+  display: flex;
+  gap: 0.75rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 0.75rem;
+  margin: 1rem 0;
+}
+
+.carousel img {
+  scroll-snap-align: start;
+  flex-shrink: 0;
+  width: 80vw;
+  max-width: 480px;
+}
+
+/* === Link card — the bookmark === */
+.link-card {
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius);
+  padding: 1rem;
+  text-decoration: none;
+  display: block;
+  color: inherit;
+  margin: 1rem 0;
+}
+
+.link-card:visited { color: inherit; }
+
+.link-card:hover, .link-card:focus-visible {
+  border-color: var(--color-link);
+}
+
+.link-card h3 {
+  margin-top: 0;
+  margin-bottom: 0.25em;
+  color: var(--color-link);
+  font-size: 1.1rem;
+}
+
+.link-card p {
+  color: var(--color-muted);
+  margin-bottom: 0;
+  font-size: 0.9rem;
+}
+
+/* === Header / nav — minimal, functional === */
+header {
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+header h1 {
+  margin-top: 0;
+  margin-bottom: 0.25em;
+}
+
+header p {
+  color: var(--color-muted);
+  margin-bottom: 0;
+}
+
+nav a {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  text-decoration: none;
+  color: var(--color-text);
+  font-size: 1.1rem;
+}
+
+nav a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.15em;
+}
+
+nav a:visited { color: var(--color-text); }
+
+.header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.header-rss {
+  font-family: var(--font-heading);
+  font-size: 0.85rem;
+  color: var(--color-muted);
+  text-decoration: none;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.header-rss:hover {
+  color: var(--color-link);
+}
+
+.header-rss:visited {
+  color: var(--color-muted);
+}
+
+/* === Footer — site-level, quiet === */
+footer {
+  margin-top: 0.75rem;
+}
+
+.site-footer {
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-border);
+  font-family: var(--font-heading);
+  font-size: 0.85rem;
+  color: var(--color-muted);
+}
+
+.site-footer a {
+  color: var(--color-muted);
+  text-decoration: none;
+}
+
+.site-footer a:hover {
+  color: var(--color-link);
+  text-decoration: underline;
+}
+
+.site-footer-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.site-footer-powered {
+  margin-top: 0.5rem;
+  font-size: 0.75rem;
+}
+
+/* === Post thumbnails on index === */
+.post-thumb {
+  display: block;
+  margin-bottom: 0.75rem;
+  line-height: 0;
+}
+
+.post-thumb img {
+  width: 100%;
+  max-height: 280px;
+  object-fit: cover;
+  border-radius: 4px;
+  border: 1px solid var(--color-border);
+}
+
+/* === Post navigation === */
+.post-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-border);
+  font-size: 0.9rem;
+}
+
+.post-nav a {
+  color: var(--color-link);
+  text-decoration: none;
+  max-width: 45%;
+}
+
+.post-nav a:hover {
+  text-decoration: underline;
+}
+
+.post-nav-next {
+  text-align: right;
+  margin-left: auto;
+}
+
+/* === Selection — intentional === */
+::selection {
+  background: var(--color-link);
+  color: var(--color-bg);
+}
+
+/* === Accessibility: skip link === */
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: 0;
+  padding: 0.5rem 1rem;
+  background: var(--color-link);
+  color: var(--color-bg);
+  z-index: 100;
+  text-decoration: none;
+  font-family: var(--font-heading);
+}
+
+.skip-link:focus {
+  top: 0;
+}
+
+/* === Touch targets — minimum 44x44px (WCAG 2.5.8) === */
+nav a, button, .tag {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+
+/* === Responsive === */
+@media (max-width: 480px) {
+  html { font-size: calc(var(--font-size) - 1px); }
+  body { padding: 1.5rem 0.75rem; }
+  h1 { font-size: 1.5rem; }
+}
+
+/* === Reduced motion === */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* === Print — because retro web people print things === */
+@media print {
+  body {
+    max-width: 100%;
+    padding: 0;
+    color: #000;
+    background: #fff;
+  }
+  a { color: #000; }
+  a[href]::after { content: " (" attr(href) ")"; font-size: 0.8em; }
+  .skip-link, nav { display: none; }
+  article { border-bottom: none; page-break-inside: avoid; }
+}
+
+
+/* The site is dark for everyone ("Night fairway"). The page colours themselves are set in
+   rsslobster.json (style.overrides); this covers what the preset does not expose: native form
+   controls and scrollbars, and code colours that were picked for a light page. */
+:root {
+  color-scheme: dark;
+  --shiki-foreground: #e6ead9;
+  --shiki-background: color-mix(in srgb, #e6ead9 6%, transparent);
+  --shiki-token-constant: #e9b44c;
+  --shiki-token-string: #8fd46b;
+  --shiki-token-comment: #8fa094;
+  --shiki-token-keyword: #e58fd0;
+  --shiki-token-parameter: #e6ead9;
+  --shiki-token-function: #7cc4f5;
+  --shiki-token-string-expression: #8fd46b;
+  --shiki-token-punctuation: #b9c2b0;
+  --shiki-token-link: #8fd46b;
+}
+
+/* Images made for a light page get a hairline so their edge reads against the dark. */
+.post-thumb img, article img { outline: 1px solid var(--color-border); }
+
+/* Tables: never break a word mid-cell. If the table is wider than the
+   column (phones), it scrolls sideways instead of squeezing. */
+table {
+  display: block;
+  overflow-x: auto;
+}
+
+th, td {
+  word-break: normal;
+  overflow-wrap: normal;
+}
+
+th, td:first-child {
+  white-space: nowrap;
+}
+
+/* Homepage thumbnails are cropped to 280px tall, which suits portrait photos but cuts the
+   title off the wide landscape map. Show that one whole. */
+.post-thumb img[src*="open-source-golf-landscape-map"] {
+  max-height: none;
+  height: auto;
+}
+
+/* Homepage: the search box belongs with the header, so the divider goes under the search
+   box instead of under the tagline. Browsers without :has() keep the original layout. */
+body:has(#search-form) > header {
+  border-bottom: 0;
+  padding-bottom: 0;
+  margin-bottom: 1.25rem;
+}
+
+body:has(#search-form) #search-form {
+  padding-bottom: 1.5rem;
+  margin-bottom: 2rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+/* Site name as a console prompt: "> oss/golf" with a golf-flag block cursor, set in VT323 (SIL
+   Open Font License, served from /fonts with its license). The markup still says "OSSGolf", which
+   is what assistive tech and copy-paste get: its own text is collapsed to zero size and the
+   styled version is drawn by the two pseudo-elements, which carry empty alt text. */
+/* graphics/postbuild.py replaces this URL with the font itself (a data: URI holding only the
+   wordmark's letters), so the header never waits on a font request. */
+@font-face {
+  font-family: "VT323";
+  src: url("data:font/woff2;base64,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") format("woff2");
+  font-display: block;
+}
+
+/* If VT323 cannot be used at all, fall back to a local monospace scaled to VT323's narrower
+   letters (0.4em wide against the usual 0.6em), so the header keeps the same width. */
+@font-face {
+  font-family: "VT323 Fallback";
+  src: local("Menlo"), local("Consolas"), local("DejaVu Sans Mono"), local("Courier New");
+  size-adjust: 66.5%;
+}
+
+/* The whole wordmark (name, cursor and tagline) is one link to the homepage on every page.
+   graphics/postbuild.py wraps it: a.site-mark > .site-name + .site-tagline. */
+body > header .site-mark {
+  display: inline-block;
+  min-height: 0;
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+body > header .site-mark:visited { color: var(--color-text); }
+body > header .site-mark:hover { text-decoration: none; }
+body > header .site-mark:focus-visible { outline: 2px solid var(--color-link); outline-offset: 6px; }
+body > header .header-top { margin-bottom: 0.75rem; }
+/* Article pages wrap the wordmark in a <nav>; the homepage does not. Making that nav a flex box
+   gives both the same layout: the links on the right line up with the name, not the tagline. */
+body > header .header-top nav { display: flex; line-height: 1; }
+
+body > header .site-name {
+  display: block;
+  margin: 0 0 0.3rem; /* rem, because font-size: 0 would zero an em-based margin */
+  font-family: "VT323", "VT323 Fallback", ui-monospace, monospace;
+  font-weight: 400;
+  font-size: 0;
+  letter-spacing: 0;
+  line-height: 1;
+  white-space: nowrap;
+  --name-size: 2.7rem;
+}
+
+body > header .site-name::before {
+  content: ">";
+  content: ">" / "";
+  font-size: var(--name-size);
+  color: #39ff14; /* neon prompt */
+  margin-right: 0.4em;
+  -webkit-text-stroke: 0.02em currentColor; /* a touch heavier than VT323's single weight */
+}
+
+body > header .site-name::after {
+  content: "oss/golf";
+  content: "oss/golf" / "";
+  font-size: var(--name-size);
+  -webkit-text-stroke: 0.02em currentColor;
+  /* The cursor: a block with a pixel golf flag, sitting just after the last letter. It is drawn
+     with gradients on a 0.06em grid (9 x 13 cells) rather than loaded as an image, so nothing
+     can block or replace it. Layers, top first: flagstick, the two parts of the flag, block. */
+  padding-right: 0.66em;
+  --ink: var(--color-text); /* a light block on the dark page, so the pin is dark */
+  --pin: var(--color-bg);
+  --flag: #e0281e;
+  background:
+    linear-gradient(var(--pin), var(--pin)) right 0.36em top 0.22em / 0.06em 0.54em no-repeat,
+    linear-gradient(var(--flag), var(--flag)) right 0.24em top 0.22em / 0.12em 0.24em no-repeat,
+    linear-gradient(var(--flag), var(--flag)) right 0.12em top 0.28em / 0.12em 0.12em no-repeat,
+    linear-gradient(var(--ink), var(--ink)) right 0 top 0.1em / 0.54em 0.78em no-repeat;
+}
+
+/* The tagline. Its size, letter spacing and indent are the same ratios graphics/logo.py uses, so
+   the text spans exactly the width of "> oss/golf" plus its cursor: 0.64 of the name's size,
+   with the gaps filling the rest. */
+body > header .site-tagline {
+  display: block;
+  font-weight: 400; /* article pages make nav links bold, which would thicken the tagline */
+  font-family: "VT323", "VT323 Fallback", ui-monospace, monospace;
+  font-size: calc(2.7rem * 0.64);
+  letter-spacing: 0.0919em;
+  line-height: 1;
+  margin: 0 0 0 0.0506em;
+  white-space: nowrap;
+}
+
+/* GitHub and RSS links at the right of the header (the GitHub link is added by graphics/postbuild.py). */
+.header-links {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+/* The header's one text link. It keeps a 44 px tall touch target without moving the icons. */
+body > header .header-util {
+  font-family: var(--font-heading);
+  font-size: 0.85rem;
+  line-height: 1;
+  padding: 0.9rem 0;
+  margin: -0.9rem 0;
+  color: var(--color-muted);
+  text-decoration: none;
+}
+
+body > header .header-util:hover { color: var(--color-link); text-decoration: underline; }
+body > header .header-util:visited { color: var(--color-muted); }
+
+/* The utilities list page (graphics/postbuild.py writes it from the homepage). */
+.page-title { margin: 0 0 0.5rem; }
+.page-lead { margin: 0 0 2rem; color: var(--color-muted); }
+
+.header-gh {
+  display: inline-flex;
+  color: var(--color-muted);
+}
+
+.header-gh:hover { color: var(--color-link); }
+.header-gh:visited { color: var(--color-muted); }
+
+/* The project directory in "Open Source Golf is Exploding" has three heading levels in a row:
+   side, segment, group. RSS Lobster moves post headings down one level, so those are h3, h4 and
+   h5. The side is the loud one, the group label the quiet one. */
+article h3 { margin-top: 2.5rem; font-size: 1.5rem; }
+article h4 {
+  margin: 2rem 0 0.25rem;
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  line-height: 1.2;
+}
+article h5 {
+  margin: 1.1rem 0 0.35rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-muted);
+}
+article h4 + h5 { margin-top: 0.5rem; }
+
+/* === Search === */
+#search-form {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+#search-input {
+  flex: 1;
+  min-height: 44px;
+  padding: 0.5rem 0.75rem;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  color: var(--color-text);
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius);
+  outline: none;
+}
+
+#search-input:focus {
+  border-color: var(--color-link);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-link) 25%, transparent);
+}
+
+#search-input::placeholder {
+  color: var(--color-muted);
+}
+
+#search-results {
+  margin-bottom: 1.5rem;
+}
+
+#search-results article {
+  margin-bottom: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+#search-results article:last-child {
+  border-bottom: none;
+}
+
+#search-results h3 {
+  margin-top: 0;
+  margin-bottom: 0.25em;
+  font-size: 1rem;
+}
+
+.search-count {
+  color: var(--color-muted);
+  font-size: 0.85rem;
+  font-family: var(--font-heading);
+  margin-bottom: 0.75rem;
+}
+
+.snippet {
+  color: var(--color-muted);
+  font-size: 0.85rem;
+  margin-bottom: 0.25em;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+</style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header>
+    <div class="header-top">
+      <a class="site-mark" href="/" aria-label="OSSGolf, for the hackers: home"><span class="site-name">OSSGolf</span><span class="site-tagline">for the hackers</span></a>
+      <span class="header-links"><a href="/utilities/" class="header-util">Utilities</a><a href="https://github.com/OSSGolf" class="header-gh" aria-label="OSSGolf on GitHub"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg></a><a href="/feed.xml" class="header-rss" aria-label="RSS Feed"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="6.18" cy="17.82" r="2.18"/><path d="M4 4.44v2.83c7.03 0 12.73 5.7 12.73 12.73h2.83c0-8.59-6.97-15.56-15.56-15.56z"/><path d="M4 10.1v2.83c3.9 0 7.07 3.17 7.07 7.07h2.83c0-5.47-4.43-9.9-9.9-9.9z"/></svg> RSS</a></span>
+    </div>
+    <p>Open source golf hardware and software.</p>
+  </header>
+  <main id="main">
+    <h1 class="page-title">Utilities</h1>
+    <p class="page-lead">Small golf tools that run in your browser. Everything they make is made on your device.</p>
+    <article>
+      <h2><a href="/utilities/tempo/">Tempo</a></h2>
+      <p>A metronome set to tour swing tempos, and a swing sound you can shape, loop and download as a practice track.</p>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="site-footer-top">
+      <span>© 2026 ossgolf.com</span>
+      <a href="/feed.xml" aria-label="RSS Feed"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="6.18" cy="17.82" r="2.18"/><path d="M4 4.44v2.83c7.03 0 12.73 5.7 12.73 12.73h2.83c0-8.59-6.97-15.56-15.56-15.56z"/><path d="M4 10.1v2.83c3.9 0 7.07 3.17 7.07 7.07h2.83c0-5.47-4.43-9.9-9.9-9.9z"/></svg> RSS</a>
+    </div>
+    <div class="site-footer-powered">
+      Powered by <a href="https://github.com/HectorZarate/rsslobster">RSS Lobster</a> 🦞
+    </div>
+  </footer>
+</body>
+</html>

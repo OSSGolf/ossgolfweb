@@ -22,6 +22,24 @@ Live projects it points to:
 - `_site/` is the built output. Cloudflare serves this directory (build root `/_site`).
 - Post images live in `_site/images/` and are referenced as `/images/<name>.png`.
 
+## Utilities
+
+Small apps that run in the browser live under `_site/utilities/`. They are written by hand, and
+RSS Lobster leaves them alone. `graphics/postbuild.py` lists them (`UTILITIES`), writes the
+`/utilities/` page from the homepage, adds the "Utilities" link to every header and adds them to
+the sitemap. `_site/_headers` holds their own content security policy.
+
+- [Tempo](https://ossgolf.com/utilities/tempo/) (`_site/utilities/tempo/`). A metronome set to
+  tour swing tempos and a swing sound you can shape, loop and download. Vanilla HTML, CSS and
+  JavaScript modules with no build step. `engine/` renders every sound to samples, so the same
+  code is tested in Node:
+
+```
+npm test                              # the sound engine: timing, levels, loudness, loops, WAV
+node tests/tempo/e2e.mjs              # the page in Chromium and WebKit (see the file's header)
+node tests/tempo/auditions.mjs        # every sound as WAV files in drafts/tempo-sounds/
+```
+
 ## Logo and graphics
 
 - `custom.css` holds the site's style overrides, including the `> oss/golf` header.

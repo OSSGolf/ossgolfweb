@@ -1,0 +1,8 @@
+{
+  "name": "ossgolfweb",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/tempo/*.test.js"
+  }
+}

@@ -154,6 +154,24 @@ body > header .site-tagline {
   gap: 1rem;
 }
 
+/* The header's one text link. It keeps a 44 px tall touch target without moving the icons. */
+body > header .header-util {
+  font-family: var(--font-heading);
+  font-size: 0.85rem;
+  line-height: 1;
+  padding: 0.9rem 0;
+  margin: -0.9rem 0;
+  color: var(--color-muted);
+  text-decoration: none;
+}
+
+body > header .header-util:hover { color: var(--color-link); text-decoration: underline; }
+body > header .header-util:visited { color: var(--color-muted); }
+
+/* The utilities list page (graphics/postbuild.py writes it from the homepage). */
+.page-title { margin: 0 0 0.5rem; }
+.page-lead { margin: 0 0 2rem; color: var(--color-muted); }
+
 .header-gh {
   display: inline-flex;
   color: var(--color-muted);

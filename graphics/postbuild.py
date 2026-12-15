@@ -134,7 +134,7 @@ def font_data_uri() -> str:
     from fontTools import subset
     from fontTools.ttLib import TTFont
 
-    font = TTFont(FONT_FILE)
+    font = TTFont(FONT_FILE, recalcTimestamp=False)  # keep the file's date, so every build gives the same bytes
     options = subset.Options(flavor="woff2", layout_features=[])
     subsetter = subset.Subsetter(options)
     subsetter.populate(text=WORDMARK_TEXT)

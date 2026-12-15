@@ -118,7 +118,11 @@ for (const [name, eng] of [['chromium', chromium], ['webkit', webkit]]) {
       await q.click('header a[href="/utilities/"]'); await q.waitForLoadState(); check(/Utilities/.test(await q.title()), name + ' utilities page title: ' + await q.title());
       check(await q.evaluate(() => document.documentElement.scrollWidth - innerWidth) <= 0, name + ' utilities page: no sideways overflow');
       await shot(q, `utilities-${name}.png`);
-      await q.click('main a[href="/utilities/tempo/"]'); await q.waitForLoadState(); check(q.url().endsWith('/utilities/tempo/'), name + ' the Tempo link opens the page'); await ctx.close(); }
+      // Tempo is a card: its screenshot, its name and an Open button.
+      await q.locator('.util-card .util-shot img').scrollIntoViewIfNeeded(); // it loads when it nears the screen
+      await q.waitForFunction(() => { const i = document.querySelector('.util-card .util-shot img'); return i.complete && i.naturalWidth > 600; }, null, { timeout: 15000 }).then(() => ok(name + ' the Tempo card shows its screenshot'), () => bad(name + ' the Tempo card has no screenshot'));
+      { const o = await q.locator('.util-card .util-open').boundingBox(); check(o && o.height >= 44, name + ' the Open button is a full touch target: ' + Math.round(o?.height)); }
+      await q.click('.util-card .util-open'); await q.waitForLoadState(); check(q.url().endsWith('/utilities/tempo/'), name + ' the Tempo link opens the page'); await ctx.close(); }
     await b.close();
   }
 console.log(fails.length ? `\n${fails.length} FAILED` : '\nall passed');

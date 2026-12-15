@@ -46,7 +46,11 @@ GITHUB_ICON = (
 
 # The apps under _site/utilities/, in the order the list page shows them.
 UTILITIES = [
-    {"href": "/utilities/tempo/", "title": "Tempo",
+    {"href": "/utilities/tempo/", "title": "Tempo", "kind": "Metronome and swing sound",
+     # A screenshot of the app. A changed picture gets a new file name (-v2), as post images do.
+     "image": "/images/utility-tempo-v1.jpg",
+     "alt": "The Tempo utility: a swing drawn as a rising pitch curve from start to top to impact, "
+            "with play, loop and volume controls under it",
      "text": "A metronome set to tour swing tempos, and a swing sound you can shape, loop and "
              "download as a practice track."},
 ]
@@ -183,15 +187,27 @@ def utilities_page(home: str) -> str:
     page = page.replace("</title>", f'</title>\n  <link rel="canonical" href="{url}">', 1)
     # One h1 a page: here it is "Utilities", so the site name in the header is plain text.
     page = re.sub(r'<h1 class="site-name">(.*?)</h1>', r'<span class="site-name">\1</span>', page, count=1)
+    # A utility is an app, so it gets a card with its picture and an Open button, where a post
+    # gets a headline. The picture and the button repeat the title's link, so only the title is
+    # read out and tabbed to twice at most.
     items = "\n".join(
-        f'    <article>\n      <h2><a href="{u["href"]}">{html.escape(u["title"])}</a></h2>\n'
-        f'      <p>{html.escape(u["text"])}</p>\n    </article>' for u in UTILITIES)
+        f'      <article class="util-card">\n'
+        f'        <a class="util-shot" href="{u["href"]}" aria-hidden="true" tabindex="-1">'
+        f'<img src="{u["image"]}" alt="{html.escape(u["alt"])}" loading="lazy" decoding="async"></a>\n'
+        f'        <div class="util-body">\n'
+        f'          <p class="util-kind">{html.escape(u["kind"])}</p>\n'
+        f'          <h2><a href="{u["href"]}">{html.escape(u["title"])}</a></h2>\n'
+        f'          <p>{html.escape(u["text"])}</p>\n'
+        f'          <a class="util-open" href="{u["href"]}" aria-label="Open {html.escape(u["title"])}">Open '
+        f'{html.escape(u["title"])}</a>\n'
+        f'        </div>\n      </article>' for u in UTILITIES)
     main = (f'<main id="main">\n    <h1 class="page-title">Utilities</h1>\n'
-            f'    <p class="page-lead">{html.escape(UTILITIES_TEXT)}</p>\n{items}\n  </main>')
+            f'    <p class="page-lead">{html.escape(UTILITIES_TEXT)}</p>\n'
+            f'    <div class="util-list">\n{items}\n    </div>\n  </main>')
     page, n = re.subn(r'<main id="main">.*?</main>', lambda m: main, page, count=1, flags=re.S)
     if n != 1:
         raise SystemExit("could not find <main> on the homepage; has RSS Lobster's markup changed?")
-    return re.sub(r"<script>.*?</script>\s*", "", page, flags=re.S)
+    return size_media(re.sub(r"<script>.*?</script>\s*", "", page, flags=re.S))
 
 
 def add_to_sitemap(sitemap: str) -> str:

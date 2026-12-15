@@ -706,6 +706,43 @@ body > header .header-util:visited { color: var(--color-muted); }
 .page-title { margin: 0 0 0.5rem; }
 .page-lead { margin: 0 0 2rem; color: var(--color-muted); }
 
+/* A utility is an app, so it is shown as a card: its screenshot, what it is, and a button. */
+.util-list { display: grid; gap: 1.5rem; }
+.util-list .util-card {
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--color-border);
+  background: color-mix(in srgb, var(--color-text) 3%, transparent);
+}
+.util-card:hover, .util-card:focus-within { border-color: var(--color-muted); }
+.util-shot { display: block; border-bottom: 1px solid var(--color-border); }
+.util-card .util-shot img { display: block; width: 100%; height: auto; margin: 0; outline: 0; }
+.util-body { padding: 1rem 1.1rem 1.2rem; }
+.util-kind {
+  margin: 0 0 0.3rem;
+  font-family: var(--font-heading);
+  font-size: 0.72rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+.util-card h2 { margin: 0 0 0.4rem; }
+.util-card h2 a { text-decoration: none; }
+.util-card p { margin: 0 0 1rem; }
+.util-card .util-kind { margin-bottom: 0.3rem; }
+.util-open, .util-open:visited {
+  display: inline-block;
+  padding: 0.8rem 1.2rem;
+  font-family: var(--font-heading);
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  color: var(--color-bg);
+  background: var(--color-accent);
+}
+.util-open:hover { filter: brightness(1.1); }
+
 .header-gh {
   display: inline-flex;
   color: var(--color-muted);
@@ -811,10 +848,17 @@ article h4 + h5 { margin-top: 0.5rem; }
   <main id="main">
     <h1 class="page-title">Utilities</h1>
     <p class="page-lead">Small golf tools that run in your browser. Everything they make is made on your device.</p>
-    <article>
-      <h2><a href="/utilities/tempo/">Tempo</a></h2>
-      <p>A metronome set to tour swing tempos, and a swing sound you can shape, loop and download as a practice track.</p>
-    </article>
+    <div class="util-list">
+      <article class="util-card">
+        <a class="util-shot" href="/utilities/tempo/" aria-hidden="true" tabindex="-1"><img src="/images/utility-tempo-v1.jpg" alt="The Tempo utility: a swing drawn as a rising pitch curve from start to top to impact, with play, loop and volume controls under it" loading="lazy" decoding="async" width="2240" height="1400" style="aspect-ratio: 2240 / 1400"></a>
+        <div class="util-body">
+          <p class="util-kind">Metronome and swing sound</p>
+          <h2><a href="/utilities/tempo/">Tempo</a></h2>
+          <p>A metronome set to tour swing tempos, and a swing sound you can shape, loop and download as a practice track.</p>
+          <a class="util-open" href="/utilities/tempo/" aria-label="Open Tempo">Open Tempo</a>
+        </div>
+      </article>
+    </div>
   </main>
   <footer class="site-footer">
     <div class="site-footer-top">

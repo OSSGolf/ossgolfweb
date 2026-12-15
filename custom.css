@@ -172,6 +172,43 @@ body > header .header-util:visited { color: var(--color-muted); }
 .page-title { margin: 0 0 0.5rem; }
 .page-lead { margin: 0 0 2rem; color: var(--color-muted); }
 
+/* A utility is an app, so it is shown as a card: its screenshot, what it is, and a button. */
+.util-list { display: grid; gap: 1.5rem; }
+.util-list .util-card {
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--color-border);
+  background: color-mix(in srgb, var(--color-text) 3%, transparent);
+}
+.util-card:hover, .util-card:focus-within { border-color: var(--color-muted); }
+.util-shot { display: block; border-bottom: 1px solid var(--color-border); }
+.util-card .util-shot img { display: block; width: 100%; height: auto; margin: 0; outline: 0; }
+.util-body { padding: 1rem 1.1rem 1.2rem; }
+.util-kind {
+  margin: 0 0 0.3rem;
+  font-family: var(--font-heading);
+  font-size: 0.72rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+.util-card h2 { margin: 0 0 0.4rem; }
+.util-card h2 a { text-decoration: none; }
+.util-card p { margin: 0 0 1rem; }
+.util-card .util-kind { margin-bottom: 0.3rem; }
+.util-open, .util-open:visited {
+  display: inline-block;
+  padding: 0.8rem 1.2rem;
+  font-family: var(--font-heading);
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  color: var(--color-bg);
+  background: var(--color-accent);
+}
+.util-open:hover { filter: brightness(1.1); }
+
 .header-gh {
   display: inline-flex;
   color: var(--color-muted);
